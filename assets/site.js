@@ -80,10 +80,17 @@
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       var narrow = w < 900;
-      world.position.x = narrow ? 0 : 5.4;
-      world.position.y = narrow ? -5.6 : -3.2;
-      var s = narrow ? 0.62 : Math.min(0.82, w / 1700);
-      world.scale.setScalar(s);
+      if (narrow) {
+        var visW = 14.07 * camera.aspect, unitPx = h / 14.07;
+        var sc = Math.min(1, (visW * 0.88) / 8.6);
+        world.scale.setScalar(sc);
+        world.position.x = 0;
+        world.position.y = -(h / 2 - Math.min(150, h * 0.14)) / unitPx;
+      } else {
+        world.position.x = 5.4;
+        world.position.y = -3.2;
+        world.scale.setScalar(Math.min(0.82, w / 1700));
+      }
     }
     resize();
     window.addEventListener('resize', resize);

@@ -147,7 +147,7 @@
   var tText = document.getElementById('arch-text');
   var tTags = document.getElementById('arch-tags');
   var tDetail = document.getElementById('arch-detail');
-  var current = null, edgeEls = [], pulses = [], defaultDetail = 'Hover or focus a component to see what it does.';
+  var current = null, edgeEls = [], pulses = [], defaultDetail = window.matchMedia('(hover: none)').matches ? 'Tap a component to see what it does.' : 'Hover or focus a component to see what it does.';
   var visible = false, raf = 0, t0 = performance.now();
 
   var kpiBox = document.getElementById('arch-kpis');
@@ -229,7 +229,7 @@
       }
       function on() { highlight(n.id, true); tDetail.textContent = n.t + ': ' + n.d; }
       function off() { highlight(n.id, false); tDetail.textContent = defaultDetail; }
-      g.addEventListener('mouseenter', on); g.addEventListener('focus', on);
+      g.addEventListener('mouseenter', on); g.addEventListener('focus', on); g.addEventListener('click', on);
       g.addEventListener('mouseleave', off); g.addEventListener('blur', off);
     });
 
