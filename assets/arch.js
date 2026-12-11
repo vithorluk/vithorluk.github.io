@@ -22,14 +22,14 @@
       tags: ['LiteLLM', 'Model Armor', 'Prompt Shield', 'OpenTelemetry'],
       nodes: [
         { id: 'apps', x: 30, y: 175, w: 150, h: 70, t: 'Product apps', s: 'agents, web, batch', k: 'plain', d: 'Every team calls one endpoint and sends an attribution header, so cost and quality map back to a feature.' },
-        { id: 'screen', x: 250, y: 50, w: 180, h: 70, t: 'Prompt screening', s: 'Model Armor, Shield', k: 'guard', d: 'Prompts are screened for injection and sensitive data before routing.' },
-        { id: 'gw', x: 250, y: 175, w: 180, h: 70, t: 'LLM gateway', s: 'LiteLLM, routing', k: 'core', d: 'One control point for routing, keys, budgets and policy across every model provider.' },
+        { id: 'screen', x: 250, y: 50, w: 180, h: 70, t: 'Prompt screening', s: 'Model Armor, Shield', k: 'guard', tech: ['google-cloud', 'azure'], d: 'Prompts are screened for injection and sensitive data before routing.' },
+        { id: 'gw', x: 250, y: 175, w: 180, h: 70, t: 'LLM gateway', s: 'LiteLLM, routing', k: 'core', tech: ['python', 'kubernetes'], d: 'One control point for routing, keys, budgets and policy across every model provider.' },
         { id: 'fail', x: 250, y: 320, w: 180, h: 70, t: 'Fail closed', s: '403 / 503, no bypass', k: 'alert', d: 'If a guardrail errors or times out, the request is rejected. Silent pass-through is not allowed.' },
-        { id: 'claude', x: 540, y: 60, w: 160, h: 60, t: 'Claude', s: 'Anthropic, Bedrock', k: 'model', d: 'Frontier model family served behind the gateway.' },
-        { id: 'gpt', x: 540, y: 180, w: 160, h: 60, t: 'GPT', s: 'OpenAI, Azure', k: 'model', d: 'Same contract and guardrails as every other model.' },
-        { id: 'gem', x: 540, y: 300, w: 160, h: 60, t: 'Gemini', s: 'Vertex AI', k: 'model', d: 'New model families join through configuration and are evaluated before rollout.' },
+        { id: 'claude', x: 540, y: 60, w: 160, h: 60, t: 'Claude', s: 'Anthropic, Bedrock', k: 'model', tech: ['claude', 'bedrock'], d: 'Frontier model family served behind the gateway.' },
+        { id: 'gpt', x: 540, y: 180, w: 160, h: 60, t: 'GPT', s: 'OpenAI, Azure', k: 'model', tech: ['openai', 'azure'], d: 'Same contract and guardrails as every other model.' },
+        { id: 'gem', x: 540, y: 300, w: 160, h: 60, t: 'Gemini', s: 'Vertex AI', k: 'model', tech: ['gemini', 'vertex-ai'], d: 'New model families join through configuration and are evaluated before rollout.' },
         { id: 'filter', x: 780, y: 175, w: 190, h: 70, t: 'Output filter', s: 'exfiltration checks', k: 'guard', d: 'Responses are checked against data exfiltration before they leave the platform.' },
-        { id: 'otel', x: 780, y: 320, w: 190, h: 70, t: 'OpenTelemetry', s: 'spans, cost, headers', k: 'plain', d: 'Every call emits a trace with GenAI metrics and redacted transcripts.' }
+        { id: 'otel', x: 780, y: 320, w: 190, h: 70, t: 'OpenTelemetry', s: 'spans, cost, headers', k: 'plain', tech: ['opentelemetry', 'datadog'], d: 'Every call emits a trace with GenAI metrics and redacted transcripts.' }
       ],
       edges: [
         ['apps', 'screen'], ['screen', 'gw'], ['gw', 'claude'], ['gw', 'gpt'], ['gw', 'gem'],
@@ -44,13 +44,13 @@
       tags: ['pgvector', 'OpenSearch', 'Amazon Kendra', 'Bedrock'],
       nodes: [
         { id: 'user', x: 20, y: 175, w: 130, h: 70, t: 'User query', s: 'chat, API', k: 'plain', d: 'A question arrives with the user, tenant and permissions attached.' },
-        { id: 'rw', x: 190, y: 175, w: 150, h: 70, t: 'Query rewrite', s: 'intent, filters', k: 'plain', d: 'The query is rewritten and split into filters and search terms.' },
-        { id: 'ret', x: 380, y: 175, w: 170, h: 70, t: 'Hybrid retrieval', s: 'embeddings + keywords', k: 'core', d: 'Semantic and keyword search run together across every backend.' },
-        { id: 'pg', x: 610, y: 40, w: 170, h: 60, t: 'Aurora pgvector', s: 'semantic search', k: 'store', d: 'Embeddings next to transactional data in PostgreSQL.' },
-        { id: 'os', x: 610, y: 180, w: 170, h: 60, t: 'OpenSearch', s: 'keyword + vector', k: 'store', d: 'Fast filtered search over large document sets.' },
-        { id: 'kd', x: 610, y: 300, w: 170, h: 50, t: 'Amazon Kendra', s: 'enterprise search', k: 'store', d: 'Managed search over enterprise sources and connectors.' },
+        { id: 'rw', x: 190, y: 175, w: 150, h: 70, t: 'Query rewrite', s: 'intent, filters', k: 'plain', tech: ['fastapi'], d: 'The query is rewritten and split into filters and search terms.' },
+        { id: 'ret', x: 380, y: 175, w: 170, h: 70, t: 'Hybrid retrieval', s: 'embeddings + keywords', k: 'core', tech: ['python', 'langchain', 'llamaindex'], d: 'Semantic and keyword search run together across every backend.' },
+        { id: 'pg', x: 610, y: 40, w: 170, h: 60, t: 'Aurora pgvector', s: 'semantic search', k: 'store', tech: ['postgresql'], d: 'Embeddings next to transactional data in PostgreSQL.' },
+        { id: 'os', x: 610, y: 180, w: 170, h: 60, t: 'OpenSearch', s: 'keyword + vector', k: 'store', tech: ['opensearch'], d: 'Fast filtered search over large document sets.' },
+        { id: 'kd', x: 610, y: 300, w: 170, h: 50, t: 'Amazon Kendra', s: 'enterprise search', k: 'store', tech: ['aws'], d: 'Managed search over enterprise sources and connectors.' },
         { id: 'rr', x: 830, y: 175, w: 150, h: 70, t: 'Rerank, ground', s: 'citations, filters', k: 'guard', d: 'Candidates are reranked and trimmed to what can be cited.' },
-        { id: 'llm', x: 810, y: 355, w: 170, h: 70, t: 'LLM answer', s: 'Bedrock, streaming', k: 'model', d: 'The model answers only from retrieved context and streams tokens.' }
+        { id: 'llm', x: 810, y: 355, w: 170, h: 70, t: 'LLM answer', s: 'Bedrock, streaming', k: 'model', tech: ['bedrock'], d: 'The model answers only from retrieved context and streams tokens.' }
       ],
       edges: [
         ['user', 'rw'], ['rw', 'ret'], ['ret', 'pg'], ['ret', 'os'], ['ret', 'kd'],
@@ -65,12 +65,12 @@
       tags: ['LangGraph', 'MCP', 'Agent memory', 'LLM as judge'],
       nodes: [
         { id: 'req', x: 20, y: 185, w: 130, h: 70, t: 'Request', s: 'task or goal', k: 'plain', d: 'A goal arrives in natural language from a person or another system.' },
-        { id: 'orch', x: 220, y: 170, w: 190, h: 100, t: 'Orchestrator', s: 'LangGraph, planning', k: 'core', d: 'Breaks the goal into steps, routes work to agents and decides when it is done.' },
-        { id: 'a1', x: 520, y: 30, w: 170, h: 64, t: 'Retrieval agent', s: 'RAG, citations', k: 'plain', d: 'Finds and cites knowledge from the retrieval layer.' },
-        { id: 'a2', x: 520, y: 120, w: 170, h: 64, t: 'SQL agent', s: 'NL2SQL', k: 'plain', d: 'Turns questions into queries over company databases.' },
-        { id: 'a3', x: 520, y: 210, w: 170, h: 64, t: 'Tool agent', s: 'MCP, APIs', k: 'plain', d: 'Calls external systems through typed, permissioned tools.' },
+        { id: 'orch', x: 220, y: 170, w: 190, h: 100, t: 'Orchestrator', s: 'LangGraph, planning', k: 'core', tech: ['langgraph', 'langchain'], d: 'Breaks the goal into steps, routes work to agents and decides when it is done.' },
+        { id: 'a1', x: 520, y: 30, w: 170, h: 64, t: 'Retrieval agent', s: 'RAG, citations', k: 'plain', tech: ['llamaindex'], d: 'Finds and cites knowledge from the retrieval layer.' },
+        { id: 'a2', x: 520, y: 120, w: 170, h: 64, t: 'SQL agent', s: 'NL2SQL', k: 'plain', tech: ['postgresql', 'snowflake'], d: 'Turns questions into queries over company databases.' },
+        { id: 'a3', x: 520, y: 210, w: 170, h: 64, t: 'Tool agent', s: 'MCP, APIs', k: 'plain', tech: ['mcp'], d: 'Calls external systems through typed, permissioned tools.' },
         { id: 'a4', x: 520, y: 300, w: 170, h: 64, t: 'Review agent', s: 'LLM as judge', k: 'plain', d: 'Scores drafts against a rubric before they are returned.' },
-        { id: 'mcp', x: 790, y: 90, w: 180, h: 70, t: 'MCP tools', s: 'data, services', k: 'store', d: 'A standard interface to data and services, with scoped access.' },
+        { id: 'mcp', x: 790, y: 90, w: 180, h: 70, t: 'MCP tools', s: 'data, services', k: 'store', tech: ['mcp'], d: 'A standard interface to data and services, with scoped access.' },
         { id: 'gd', x: 790, y: 250, w: 180, h: 70, t: 'Guardrails, evals', s: 'quality gates', k: 'guard', d: 'Safety and quality checks run on every agent output.' },
         { id: 'mem', x: 220, y: 340, w: 190, h: 70, t: 'Agent memory', s: 'short and long term', k: 'store', d: 'Working context and durable facts shared across agents and sessions.' }
       ],
@@ -86,14 +86,14 @@
       text: 'Every service emits OpenTelemetry spans with redaction and attribution. Dashboards and alerts run as code, and span history lands in Snowflake so quality can be measured over time.',
       tags: ['OpenTelemetry', 'Datadog', 'Dagster', 'dbt', 'Snowflake'],
       nodes: [
-        { id: 's1', x: 20, y: 50, w: 170, h: 60, t: 'Agent services', s: 'traces, tokens', k: 'plain', d: 'Agent executions emit one span per step, tool call and model call.' },
-        { id: 's2', x: 20, y: 190, w: 170, h: 60, t: 'ML services', s: 'inference, jobs', k: 'plain', d: 'Internal ML services report latency, errors and token usage.' },
+        { id: 's1', x: 20, y: 50, w: 170, h: 60, t: 'Agent services', s: 'traces, tokens', k: 'plain', tech: ['python'], d: 'Agent executions emit one span per step, tool call and model call.' },
+        { id: 's2', x: 20, y: 190, w: 170, h: 60, t: 'ML services', s: 'inference, jobs', k: 'plain', tech: ['mlflow'], d: 'Internal ML services report latency, errors and token usage.' },
         { id: 's3', x: 20, y: 330, w: 170, h: 60, t: 'Web clients', s: 'attribution headers', k: 'plain', d: 'Edge and NGINX add headers that name the feature behind each call.' },
-        { id: 'oc', x: 270, y: 170, w: 190, h: 100, t: 'OTel collector', s: 'redact, attribute', k: 'core', d: 'Redacts transcripts, attaches attribution and fans telemetry out.' },
-        { id: 'dd', x: 560, y: 50, w: 180, h: 64, t: 'Datadog', s: 'dashboards as code', k: 'plain', d: 'Cost, usage and health per service and feature, defined in code.' },
-        { id: 'dg', x: 560, y: 190, w: 180, h: 64, t: 'dlt and Dagster', s: 'nightly incremental', k: 'plain', d: 'Scheduled pipelines load spans and evaluations incrementally.' },
-        { id: 'al', x: 800, y: 50, w: 170, h: 64, t: 'Alerts', s: 'cost, health, usage', k: 'guard', d: 'Monitors page the owning team when spend or quality drifts.' },
-        { id: 'sf', x: 800, y: 190, w: 170, h: 64, t: 'Snowflake, dbt', s: 'span history', k: 'store', d: 'A modeled history of agent spans and evaluations.' },
+        { id: 'oc', x: 270, y: 170, w: 190, h: 100, t: 'OTel collector', s: 'redact, attribute', k: 'core', tech: ['opentelemetry'], d: 'Redacts transcripts, attaches attribution and fans telemetry out.' },
+        { id: 'dd', x: 560, y: 50, w: 180, h: 64, t: 'Datadog', s: 'dashboards as code', k: 'plain', tech: ['datadog'], d: 'Cost, usage and health per service and feature, defined in code.' },
+        { id: 'dg', x: 560, y: 190, w: 180, h: 64, t: 'dlt and Dagster', s: 'nightly incremental', k: 'plain', tech: ['D:Dagster', 'python'], d: 'Scheduled pipelines load spans and evaluations incrementally.' },
+        { id: 'al', x: 800, y: 50, w: 170, h: 64, t: 'Alerts', s: 'cost, health, usage', k: 'guard', tech: ['datadog'], d: 'Monitors page the owning team when spend or quality drifts.' },
+        { id: 'sf', x: 800, y: 190, w: 170, h: 64, t: 'Snowflake, dbt', s: 'span history', k: 'store', tech: ['snowflake', 'dbt:dbt'], d: 'A modeled history of agent spans and evaluations.' },
         { id: 'ev', x: 800, y: 330, w: 170, h: 64, t: 'Evals', s: 'quality over time', k: 'guard', d: 'Compare models and prompts against real production traffic.' }
       ],
       edges: [
@@ -189,6 +189,23 @@
       tt.textContent = n.t;
       var ss = el('text', { x: n.x + n.w / 2, y: n.y + n.h / 2 + 14, 'text-anchor': 'middle', fill: n.k === 'alert' ? '#E39AA0' : '#8C98B0', 'font-size': '10.5', 'font-family': 'JetBrains Mono, monospace' }, g);
       ss.textContent = n.s;
+      if (n.tech) {
+        n.tech.forEach(function (t, ti) {
+          var cx = n.x + 20 + ti * 28, cy = n.y - 1;
+          var cg = el('g', { class: 'chip' }, g);
+          el('circle', { cx: cx, cy: cy, r: 12, fill: '#0A101C', stroke: '#2F3F5F', 'stroke-width': '1' }, cg);
+          var name = t;
+          if (t.indexOf(':') > -1) {
+            var parts = t.split(':'); name = parts[1];
+            var mt = el('text', { x: cx, y: cy + 4, 'text-anchor': 'middle', 'font-size': parts[0].length > 1 ? '8' : '11', 'font-weight': '700', 'font-family': 'JetBrains Mono, monospace', fill: '#8FB2EE' }, cg);
+            mt.textContent = parts[0];
+          } else {
+            el('image', { href: 'assets/tech/' + t + '.svg', x: cx - 8, y: cy - 8, width: 16, height: 16, preserveAspectRatio: 'xMidYMid meet' }, cg);
+          }
+          var tl = el('title', {}, cg);
+          tl.textContent = name.replace(/-/g, ' ');
+        });
+      }
       function on() { highlight(n.id, true); tDetail.textContent = n.t + ': ' + n.d; }
       function off() { highlight(n.id, false); tDetail.textContent = defaultDetail; }
       g.addEventListener('mouseenter', on); g.addEventListener('focus', on); g.addEventListener('click', on);
