@@ -32,20 +32,16 @@
       world.add(m);
       return m;
     }
-    var apps = [], models = [], rag = [], obs = [], i;
-    for (i = 0; i < 7; i++) apps.push(addNode(V(-6.2, -4.2 + i * 1.4 + rnd(-0.2, 0.2), rnd(-2.2, 2.2)), 0.16, NODE));
-    for (i = 0; i < 4; i++) models.push(addNode(V(6.2, -3 + i * 2 + rnd(-0.2, 0.2), rnd(-1.5, 1.5)), 0.3, MODEL));
-    [V(-1.6, -4.1, 1), V(0.2, -4.7, -1), V(1.9, -4, 0.6)].forEach(function (p) { rag.push(addNode(p, 0.22, RAGC)); });
-    [V(-1, 4, 0.2), V(1.3, 4.5, -1)].forEach(function (p) { obs.push(addNode(p, 0.18, OBSC)); });
+    var apps = [], models = [], i;
+    for (i = 0; i < 4; i++) apps.push(addNode(V(-3.6, -2.1 + i * 1.4, 0), 0.2, NODE));
+    for (i = 0; i < 3; i++) models.push(addNode(V(3.6, -1.9 + i * 1.9, 0), 0.28, MODEL));
 
     var gw = new T.Group();
-    var gwWire = new T.Mesh(new T.IcosahedronGeometry(1.25, 1), new T.MeshBasicMaterial({ color: ACCENT, wireframe: true, transparent: true, opacity: 0.55 }));
-    var gwCore = new T.Mesh(new T.SphereGeometry(0.42, 24, 24), new T.MeshBasicMaterial({ color: ACCENT }));
-    var gwRing = new T.Mesh(new T.TorusGeometry(1.9, 0.015, 8, 120), new T.MeshBasicMaterial({ color: ACCENT, transparent: true, opacity: 0.5 }));
-    var gwRing2 = new T.Mesh(new T.TorusGeometry(2.4, 0.01, 8, 120), new T.MeshBasicMaterial({ color: EDGE }));
+    var gwWire = new T.Mesh(new T.IcosahedronGeometry(0.85, 1), new T.MeshBasicMaterial({ color: ACCENT, wireframe: true, transparent: true, opacity: 0.55 }));
+    var gwCore = new T.Mesh(new T.SphereGeometry(0.3, 24, 24), new T.MeshBasicMaterial({ color: ACCENT }));
+    var gwRing = new T.Mesh(new T.TorusGeometry(1.25, 0.014, 8, 120), new T.MeshBasicMaterial({ color: ACCENT, transparent: true, opacity: 0.5 }));
     gwRing.rotation.x = Math.PI / 2.4;
-    gwRing2.rotation.x = Math.PI / 1.8; gwRing2.rotation.y = 0.5;
-    gw.add(gwWire, gwCore, gwRing, gwRing2);
+    gw.add(gwWire, gwCore, gwRing);
     world.add(gw);
     var GW = V(0, 0, 0);
 
@@ -53,40 +49,22 @@
       var g = new T.BufferGeometry().setFromPoints([a, b]);
       world.add(new T.Line(g, new T.LineBasicMaterial({ color: EDGE, transparent: true, opacity: opacity })));
     }
-    apps.forEach(function (n) { edge(n.position, GW, 0.5); });
-    models.forEach(function (n) { edge(GW, n.position, 0.5); });
-    rag.forEach(function (n) { edge(GW, n.position, 0.4); });
-    obs.forEach(function (n) { edge(GW, n.position, 0.4); });
+    apps.forEach(function (n) { edge(n.position, GW, 0.8); });
+    models.forEach(function (n) { edge(GW, n.position, 0.8); });
 
-    var starGeo = new T.BufferGeometry(), sp = [];
-    for (i = 0; i < 450; i++) sp.push(rnd(-18, 18), rnd(-10, 10), rnd(-12, 6));
-    starGeo.setAttribute('position', new T.Float32BufferAttribute(sp, 3));
-    var stars = new T.Points(starGeo, new T.PointsMaterial({ color: 0x3a4c70, size: 0.05, transparent: true, opacity: 0.7 }));
-    scene.add(stars);
 
     function pick(a) { return a[Math.floor(Math.random() * a.length)].position; }
-    function newPath() {
-      var r = Math.random();
-      if (r < 0.55) return [pick(apps), GW, pick(models)];
-      if (r < 0.85) return [pick(apps), GW, pick(rag), GW, pick(models)];
-      return [pick(apps), GW, pick(obs)];
-    }
+    function newPath() { return [pick(apps), GW, pick(models)]; }
     var pulses = [];
-    for (i = 0; i < 22; i++) {
-      var pm = new T.Mesh(new T.SphereGeometry(0.075, 10, 10), new T.MeshBasicMaterial({ color: ACCENT }));
+    for (i = 0; i < 9; i++) {
+      var pm = new T.Mesh(new T.SphereGeometry(0.11, 12, 12), new T.MeshBasicMaterial({ color: 0xdde9ff }));
       var trail = new T.Mesh(new T.SphereGeometry(0.17, 10, 10), new T.MeshBasicMaterial({ color: ACCENT, transparent: true, opacity: 0.18 }));
       pm.add(trail);
       world.add(pm);
-      pulses.push({ mesh: pm, path: newPath(), t: Math.random() * 2, speed: rnd(0.35, 0.7) });
+      pulses.push({ mesh: pm, path: newPath(), t: Math.random() * 2, speed: rnd(0.3, 0.45) });
     }
 
-    var labelDefs = [
-      { text: 'Apps and agents', node: apps[6], dy: 0.55 },
-      { text: 'LLM gateway', node: { position: GW }, dy: -2.9 },
-      { text: 'Foundation models', node: models[3], dy: 0.65 },
-      { text: 'RAG stores', node: rag[1], dy: -0.7 },
-      { text: 'Observability', node: obs[1], dy: 0.65 }
-    ];
+    var labelDefs = [];
     var labelBox = document.getElementById('labels');
     var labels = labelDefs.map(function (d) {
       var el = document.createElement('span');
@@ -102,8 +80,9 @@
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       var narrow = w < 900;
-      world.position.x = narrow ? 0 : 3.4;
-      var s = narrow ? 0.62 : Math.min(1, w / 1300 + 0.1);
+      world.position.x = narrow ? 0 : 5.4;
+      world.position.y = narrow ? -5.6 : -3.2;
+      var s = narrow ? 0.62 : Math.min(0.82, w / 1700);
       world.scale.setScalar(s);
     }
     resize();
@@ -129,13 +108,12 @@
       });
     }
     function frame(dt, t) {
-      ry += (mx * 0.55 - ry) * 0.04;
-      rx += (my * 0.3 - rx) * 0.04;
-      world.rotation.y = ry + Math.sin(t * 0.25) * 0.14;
+      ry += (mx * 0.3 - ry) * 0.04;
+      rx += (my * 0.18 - rx) * 0.04;
+      world.rotation.y = ry + Math.sin(t * 0.2) * 0.06;
       world.rotation.x = rx;
       gwWire.rotation.y += dt * 0.4; gwWire.rotation.x += dt * 0.2;
-      gwRing.rotation.z += dt * 0.5; gwRing2.rotation.z -= dt * 0.3;
-      stars.rotation.y += dt * 0.01;
+      gwRing.rotation.z += dt * 0.4;
       flash = Math.max(0, flash - dt * 2.2);
       var gs = 1 + flash * 0.35;
       gwCore.scale.setScalar(gs);
@@ -196,25 +174,8 @@
       .add({ targets: '.hw', translateY: [48, 0], opacity: [0, 1], delay: anime.stagger(55), duration: 1100 })
       .add({ targets: '.rv-now', translateY: [24, 0], opacity: [0, 1], delay: anime.stagger(110), duration: 900 }, '-=800');
 
-    anime({ targets: '#ring', rotate: 360, duration: 16000, easing: 'linear', loop: true });
-    anime({ targets: '#portrait img', translateY: [-7, 7], direction: 'alternate', loop: true, duration: 3400, easing: 'easeInOutSine' });
+    anime({ targets: '#ring', rotate: 360, duration: 30000, easing: 'linear', loop: true });
 
-    var chips = ['LiteLLM', 'RAG', 'Agents', 'OpenTelemetry', 'Guardrails', 'MCP'].map(function (t) {
-      var s = document.createElement('span'); s.textContent = t;
-      document.getElementById('orbit').appendChild(s); return s;
-    });
-    var t0 = performance.now();
-    (function orbit(now) {
-      var t = (now - t0) / 1000;
-      chips.forEach(function (c, i) {
-        var a = t * 0.35 + i * (Math.PI * 2 / chips.length);
-        var x = Math.cos(a) * 235, y = Math.sin(a) * 215, z = (Math.sin(a) + 1) / 2;
-        c.style.transform = 'translate(-50%,-50%) translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + (0.82 + z * 0.22).toFixed(3) + ')';
-        c.style.opacity = (0.55 + z * 0.45).toFixed(2);
-        c.style.zIndex = z > 0.5 ? 3 : 0;
-      });
-      requestAnimationFrame(orbit);
-    })(t0);
 
     var groups = [
       'section[aria-label="Results"] > div > div',
