@@ -222,7 +222,7 @@
       '#engagements > div:first-child > *', '#engagements article',
       '#approach > div:first-child > *', '#approach li',
       '#work > div:first-child > *', '#work article',
-      '#stack .grp', '#credentials .grp', '#contact > div'
+      '#companies .grp', '#stack .grp', '#credentials .grp', '#contact > div'
     ];
     var targets = [];
     groups.forEach(function (sel) {
