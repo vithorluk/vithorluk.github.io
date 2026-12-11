@@ -100,6 +100,29 @@
         ['s1', 'oc'], ['s2', 'oc'], ['s3', 'oc'], ['oc', 'dd'], ['oc', 'dg'],
         ['dd', 'al'], ['dg', 'sf'], ['sf', 'ev']
       ]
+    },
+    {
+      id: 'ticket', tab: 'Autonomous ticket agent',
+      title: 'Autonomous ticket delivery agent on GCP',
+      text: 'A ticket comes in and an agent plans the change, writes the code in a sandbox, runs the tests and passes a policy gate. It opens a pull request for human approval, then deploys and updates the ticket. Every step is traced.',
+      tags: ['Vertex AI', 'LangGraph', 'Model Armor', 'Cloud Build', 'Argo CD'],
+      nodes: [
+        { id: 'tk', x: 20, y: 175, w: 130, h: 70, t: 'Ticket', s: 'Jira backlog', k: 'plain', tech: ['jira'], d: 'A scoped ticket with acceptance criteria is the only input the agent needs.' },
+        { id: 'in', x: 185, y: 175, w: 150, h: 70, t: 'Intake', s: 'Pub/Sub, triage', k: 'plain', tech: ['google-cloud'], d: 'Tickets are queued, checked for clarity and routed. Vague ones go back to a person.' },
+        { id: 'pl', x: 380, y: 175, w: 170, h: 70, t: 'Planner agent', s: 'LangGraph, Gemini', k: 'core', tech: ['langgraph', 'vertex-ai'], d: 'Reads the ticket and the codebase, then writes a step by step plan and decides when the work is done.' },
+        { id: 'cx', x: 380, y: 40, w: 170, h: 60, t: 'Repo context', s: 'code RAG, MCP', k: 'store', tech: ['mcp', 'vertex-ai'], d: 'Indexed code, docs and past pull requests, served to the agent through MCP tools.' },
+        { id: 'mem', x: 380, y: 330, w: 170, h: 60, t: 'Run state', s: 'Firestore, memory', k: 'store', tech: ['google-cloud'], d: 'Plan, progress and decisions are stored so a run can resume after a failure.' },
+        { id: 'cd', x: 600, y: 175, w: 170, h: 70, t: 'Coding agent', s: 'sandboxed workspace', k: 'model', tech: ['claude', 'docker'], d: 'Edits code and runs commands inside an isolated container with no production access.' },
+        { id: 'gd', x: 600, y: 40, w: 170, h: 60, t: 'Policy gate', s: 'Model Armor, rules', k: 'guard', tech: ['google-cloud'], d: 'Screens prompts and diffs for secrets, risky changes and policy violations.' },
+        { id: 'ci', x: 600, y: 330, w: 170, h: 60, t: 'Tests and CI', s: 'Cloud Build, Actions', k: 'plain', tech: ['github-actions', 'google-cloud'], d: 'Unit, integration and lint checks run on every change before a person sees it.' },
+        { id: 'pr', x: 810, y: 175, w: 170, h: 70, t: 'Pull request', s: 'human approval', k: 'guard', tech: ['github'], d: 'The agent opens a pull request with the plan and test results. A person approves the merge.' },
+        { id: 'dp', x: 810, y: 330, w: 170, h: 60, t: 'Deploy and close', s: 'Argo CD, Jira updated', k: 'plain', tech: ['argo-cd', 'kubernetes'], d: 'Approved changes roll out through GitOps and the ticket is updated with the result.' },
+        { id: 'ob', x: 810, y: 40, w: 170, h: 60, t: 'Telemetry', s: 'OpenTelemetry, traces', k: 'plain', tech: ['opentelemetry'], d: 'Every plan, tool call and model call is traced for cost, quality and audit.' }
+      ],
+      edges: [
+        ['tk', 'in'], ['in', 'pl'], ['cx', 'pl'], { a: 'pl', b: 'mem', label: 'plan, state' }, ['pl', 'cd'],
+        ['cd', 'gd'], ['cd', 'ci'], ['gd', 'pr'], ['gd', 'ob'], ['ci', 'pr'], ['pr', 'dp']
+      ]
     }
   ];
 
